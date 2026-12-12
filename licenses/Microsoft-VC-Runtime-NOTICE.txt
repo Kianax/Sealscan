@@ -1,0 +1,16 @@
+Microsoft Visual C++ Runtime — redistribution notice
+=====================================================
+
+The Sealscan Windows build includes the Microsoft Visual C++ runtime DLLs
+(version 14.26.x set shipped with the PyQt5 5.15.9 wheel). These files are
+Microsoft Corporation redistributable components.
+
+They are redistributed subject to the Microsoft Visual Studio redistributable
+license terms. The upstream terms and current list of redistributable files are
+available at:
+
+  https://learn.microsoft.com/en-us/visualstudio/releases/2019/redistribution
+
+This notice is provided for attribution and compliance convenience only; it does
+not replace the Microsoft license terms. Do not remove the Microsoft copyright
+or version information from the DLLs.

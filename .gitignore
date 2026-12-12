@@ -1,0 +1,69 @@
+# ---- 备份 / 发布快照（目录式快照，不入库）----
+_backup*/
+发布版/
+_exact_compare/
+_incoming_*/
+_verify_*/
+out_*/
+Output/
+
+# ---- 打包产物 ----
+*.zip
+*.7z
+dist/
+build/
+*.spec
+*.manifest
+tools/pyinstaller6/
+
+# ---- 运行期产物 ----
+error.log
+*.log
+*.tmp
+*.bak
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.coverage.*
+
+# ---- 本地环境 / 工具 ----
+.venv/
+venv/
+env/
+.audit-venv/
+tools/pyinstaller6/
+*.egg-info/
+.pip/
+.env
+.env.*
+secrets.*
+
+# ---- 测试运行产物 ----
+tests/_run_logs/
+_run_logs/
+
+# ---- 临时截图 / 诊断图 ----
+_*.png
+_*.jpg
+_*.jpeg
+_*.bmp
+_*.tif
+_*.tiff
+
+# ---- 操作系统 / 编辑器 ----
+Thumbs.db
+Desktop.ini
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+
+# ---- 本地样本（绝不提交客户文档）----
+samples/
+sample_images/
+test_images/

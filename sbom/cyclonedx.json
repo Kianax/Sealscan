@@ -1,0 +1,177 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:6f3d6a2b-7c5e-4c1a-9d8e-2b7f0c4a1e90",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-12T00:00:00Z",
+    "component": {
+      "type": "application",
+      "bom-ref": "pkg:generic/sealscan@0.1.0",
+      "name": "Sealscan",
+      "version": "0.1.0",
+      "description": "Windows offline document scanner with perspective crop, seal enhancement and batch output",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ],
+      "supplier": {
+        "name": "Kianax"
+      }
+    },
+    "properties": [
+      {
+        "name": "sealscan:target",
+        "value": "Windows 7 SP1 x64 / Windows 10 / Windows 11; Python 3.8.10 x64"
+      },
+      {
+        "name": "sealscan:note",
+        "value": "Build-only tools are listed in docs/BUILDING.md; this SBOM lists runtime components."
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/PyQt5@5.15.9",
+      "name": "PyQt5",
+      "version": "5.15.9",
+      "purl": "pkg:pypi/PyQt5@5.15.9",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/PyQt5-Qt5@5.15.2",
+      "name": "PyQt5-Qt5",
+      "version": "5.15.2",
+      "purl": "pkg:pypi/PyQt5-Qt5@5.15.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "LGPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/PyQt5-sip@12.12.1",
+      "name": "PyQt5-sip",
+      "version": "12.12.1",
+      "purl": "pkg:pypi/PyQt5-sip@12.12.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "SIP License"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/numpy@1.23.5",
+      "name": "numpy",
+      "version": "1.23.5",
+      "purl": "pkg:pypi/numpy@1.23.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/opencv-python@4.5.5.64",
+      "name": "opencv-python",
+      "version": "4.5.5.64",
+      "purl": "pkg:pypi/opencv-python@4.5.5.64",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:generic/opencv@4.5.5",
+      "name": "OpenCV",
+      "version": "4.5.5",
+      "purl": "pkg:generic/opencv@4.5.5",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/Pillow@10.4.0",
+      "name": "Pillow",
+      "version": "10.4.0",
+      "purl": "pkg:pypi/Pillow@10.4.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "HPND"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:generic/python@3.8.10",
+      "name": "Python",
+      "version": "3.8.10",
+      "purl": "pkg:generic/python@3.8.10",
+      "licenses": [
+        {
+          "license": {
+            "id": "PSF-2.0"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyinstaller@6.14.2",
+      "name": "PyInstaller",
+      "version": "6.14.2",
+      "purl": "pkg:pypi/pyinstaller@6.14.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "GPL-2.0-or-later with PyInstaller bootloader exception"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:generic/microsoft-vc-runtime@14.26",
+      "name": "Microsoft Visual C++ Runtime",
+      "version": "14.26",
+      "licenses": [
+        {
+          "license": {
+            "name": "Microsoft redistributable terms"
+          }
+        }
+      ]
+    }
+  ]
+}

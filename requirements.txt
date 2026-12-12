@@ -1,0 +1,28 @@
+# Sealscan Python 版依赖 —— 目标环境 Windows 7 SP1 x64 + x86-64-v1 CPU
+#
+# 版本全部锁定，不要随意升级：
+#   - numpy 1.24+ 的 wheel 在无 SSE4.2 的老 CPU 上 import 即 SIGILL（有实证）
+#   - PyQt5 5.15.10+ 有 Win7 启动崩溃报告，锁 5.15.9
+#   - Qt6 系（PyQt6/PySide6）要求 SSE4.1+，本项目禁用
+#   - Pillow 10.4.0 是 Python 3.8 最后支持线；先按 T-02 在 Win7 SP1 复测。
+#     仍会残留 pip-audit advisory，按 F3 路线 A 做格式白名单并书面接受，
+#     不为了清零 CVE 升级到 Pillow 11+（那会失去 Win7）。
+#
+# 安装：python -m pip install -r requirements.txt
+
+numpy==1.23.5
+opencv-python==4.5.5.64
+Pillow==10.4.0
+PyQt5==5.15.9
+PyQt5-Qt5==5.15.2
+PyQt5-sip==12.12.1
+
+# 以下仅构建机打包时需要
+# pyinstaller==5.13.2
+# pyinstaller-hooks-contrib==2023.8
+# setuptools==58.1.0
+# pywin32-ctypes==0.2.0
+
+# 注意：opencv 用于「自动框选」的 cv2 加速版（resize / Sobel / GaussianBlur），
+# 未安装时会自动退回纯 numpy 版；透视裁剪仍用 numpy 自实现（与纯 Python 基准逐像素对齐）。
+# opencv 4.5.5.64 是支持 Python 3.8 的最后一个 SSE 基线较低的版本，不要升级。

@@ -1,0 +1,48 @@
+# NOTICE
+
+**Sealscan — Windows 离线文档扫描整理工具**
+
+Copyright (C) 2026 Kianax
+
+This project is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, version 3 of the License only (GPL-3.0-only). See `LICENSE`.
+
+This program is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+## Third-party components
+
+Sealscan includes or depends on third-party software. The authoritative list,
+versions and license texts are in `THIRD_PARTY_LICENSES.md` and `licenses/`.
+
+Notable components:
+
+- **PyQt5 5.15.9** — GPL-3.0-only or commercial license from Riverbank
+  Computing Limited. This project uses the GPL edition; the project as a whole
+  is therefore distributed under GPL-3.0-only.
+- **Qt 5.15.2** — LGPL-3.0 / GPL-3.0 / commercial. See `licenses/Qt5-LGPL-3.0.txt`.
+- **PyQt5-sip 12.12.1** — SIP license; GPL-2.0/GPL-3.0 alternatives. See
+  `licenses/PyQt5-sip-LICENSE.txt`.
+- **NumPy 1.23.5** — BSD-3-Clause. See `licenses/NumPy-LICENSE.txt`.
+- **opencv-python 4.5.5.64 / OpenCV** — MIT wrapper; Apache-2.0 library. See
+  `licenses/opencv-python-LICENSE.txt` and `licenses/OpenCV-3rd-party-LICENSES.txt`.
+- **Pillow 10.4.0** — HPND. See `licenses/Pillow-LICENSE.txt`.
+- **PyInstaller 6.14.2** — GPL-2.0-or-later with the PyInstaller bootloader
+  exception. See `licenses/PyInstaller-COPYING.txt`.
+- **Microsoft Visual C++ runtime** — redistributed under Microsoft's
+  redistributable terms; see the notices shipped with the build.
+
+## Source and attribution
+
+The `sealscan/core/seal_enhance` package is project-specific algorithm code.
+Its authorship and provenance record is maintained in `docs/PROVENANCE.md`
+and was completed and verified by Kianax for the 0.1.0 release on 2026-12-12.
+If a future component is not owned or licensable by the project, it must be
+removed or relicensed before distribution.
+
+## Copyright holder
+
+Copyright (C) 2026 Kianax (individual). If a future official or corporate
+release is made, update this NOTICE and the project metadata accordingly.

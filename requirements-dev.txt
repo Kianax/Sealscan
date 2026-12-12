@@ -1,0 +1,11 @@
+# Development / audit helpers (optional; not required to run Sealscan)
+#
+# 项目回归入口是 tests/run_all.py，本身不依赖 pytest。
+# 这些工具用于本地 lint、覆盖率和依赖审计，不进入发布包。
+
+-r requirements.txt
+
+pytest==8.3.5
+coverage==7.6.10
+ruff==0.9.10
+pip-audit==2.7.3

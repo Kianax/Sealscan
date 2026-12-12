@@ -1,0 +1,88 @@
+name: Bug report
+description: Report a reproducible problem with Sealscan
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not attach customer contracts, invoices, ID cards, seals, or personal photos.**
+        Redact paths and document content from logs. A synthetic/blank image is preferred.
+
+  - type: input
+    id: version
+    attributes:
+      label: Sealscan version
+      description: "Example: 0.1.0 (About Sealscan in the ⋯ menu)"
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: build
+    attributes:
+      label: How are you running it?
+      options:
+        - Source (python main.py)
+        - Packaged Sealscan.exe
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: "Windows 10 22H2 x64 / Windows 7 SP1 x64"
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Python version (source only)
+      placeholder: "3.8.10 x64"
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: List the exact clicks, file types, and crop/filter mode.
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include the error text or a screenshot if safe to share.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / traceback
+      description: Paste error.log after removing user names and absolute paths.
+      render: text
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Checklist
+      options:
+        - label: I removed customer data and personal information from attachments/logs.
+          required: true
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
