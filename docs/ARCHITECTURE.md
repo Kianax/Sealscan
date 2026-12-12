@@ -158,6 +158,6 @@ pixel-level comparison.
 
 - No OCR, PDF export, cloud sync or mobile app in 0.1.0.
 - No guarantee that any page count is OOM-safe; 20 is a hard per-run cap.
-- Win7 real-machine validation is a release gate, not yet completed.
+- Win7 real-machine validation passed on Windows 7 SP1 x64 (2026-12-13).
 - No telemetry or network code should be added without an explicit product and
   privacy review.

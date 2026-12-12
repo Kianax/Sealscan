@@ -27,6 +27,10 @@ Semantic Versioning for application releases.
 - Added a public security policy and private vulnerability reporting guidance.
 - Documented the pinned Pillow 10.4.0 residual advisory and its mitigations.
 
+### Validated
+
+- Windows 7 SP1 x64 real-machine validation passed on 2026-12-13.
+
 ## [0.1.0] - 2026-12-11
 
 ### Added
@@ -50,7 +54,6 @@ Semantic Versioning for application releases.
 
 ### Known limitations
 
-- Windows 7 real-machine validation is still pending.
 - Pillow 10.4.0 advisory is accepted for Win7 compatibility, not cleared.
 - Batch processing has no in-flight cancel action.
 - Batch is capped at 20 pages per run and is not a guarantee against OOM on a

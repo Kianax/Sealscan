@@ -9,7 +9,7 @@ Do not publish if any of these is unresolved:
 
 - [ ] `docs/PROVENANCE.md` is incomplete or ownership is unclear;
 - [ ] `LICENSE`, `NOTICE`, `THIRD_PARTY_LICENSES.md` or `licenses/` missing;
-- [ ] Win7 SP1 x64 real-machine validation not done;
+- [x] Win7 SP1 x64 real-machine validation passed (2026-12-13);
 - [ ] 24/24 regression not green;
 - [ ] packaged `--selftest` not green;
 - [ ] source contains personal paths, customer documents, secrets, or

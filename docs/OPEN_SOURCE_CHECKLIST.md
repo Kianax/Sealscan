@@ -58,7 +58,7 @@ python tools\check_public_repo.py
 - [ ] 24/24 PASS
 - [ ] Hygiene PASS
 - [ ] Packaged `Sealscan.exe --selftest` PASS
-- [ ] Win7 SP1 x64 real-machine/VM checklist PASS (see `docs/TESTING.md`)
+- [x] Win7 SP1 x64 real-machine/VM checklist PASS (verified 2026-12-13)
 - [ ] No source changes after the release package was built
 
 ## E. Create the GitHub repository
@@ -115,8 +115,10 @@ Follow `docs/RELEASING.md`:
 - [x] Add repository URL to `README.md` (set to `https://github.com/Kianax/Sealscan`);
 - [ ] Update `CHANGELOG.md` with the actual publish date.
 
-## Current blockers for this baseline
+## Current status
 
-1. Win7 SP1 x64 real-machine validation is not done.
-2. The release package needs a final `--selftest` after any repository edits.
-3. The GitHub repository still needs to be created and pushed.
+- Win7 SP1 x64 real-machine validation: PASS (2026-12-13).
+- 24/24 regression: PASS.
+- Packaged `Sealscan.exe --selftest`: PASS.
+- GitHub repository: pushed to `https://github.com/Kianax/Sealscan`.
+- No blocking items for the 0.1.0 source release; rerun the package and selftest after any code or packaging change.

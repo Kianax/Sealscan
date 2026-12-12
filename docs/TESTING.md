@@ -102,6 +102,16 @@ and one 2-page batch. Record:
 
 Static PASS does not equal Win7 runtime PASS.
 
+### Validation record
+
+| Date | Environment | Result | Evidence |
+|---|---|---|---|
+| 2026-12-13 | Windows 7 SP1 x64 real machine | PASS (owner-confirmed) | Maintained outside the public repository |
+
+The Win7 real-machine check was completed by the project owner on 2026-12-13.
+Re-run this section after any change to the packaging, Qt runtime, VC runtime,
+or crop/enhance pipeline.
+
 ## 6. CI
 
 `.github/workflows/tests.yml` runs the 24-case suite on a Windows runner with
