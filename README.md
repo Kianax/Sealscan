@@ -1,34 +1,30 @@
 # Sealscan
 
-**Windows 离线文档扫描整理工具。** 手机拍照 → 自动/手动透视裁剪 → 印章增强与整页纯白化 → 单张或批量输出。
+Windows 离线文档扫描整理工具。用手机拍下合同、票据、红头文件等纸质文档，导入后做自动或手动透视裁剪、印章增强和整页纯白化，最后单张保存或批量输出。
 
 ![Sealscan 主界面](docs/images/main-window.png)
 
-Sealscan 面向合同、票据、红头文件等纸质文档的数字化整理。所有处理都在本机完成，不上传图片，不需要网络。
+所有处理都留在本机，图片不会上传，程序也不发起任何网络请求。
 
-## 功能
+## 能做什么
 
-- **自动找边**：识别纸张四角，支持透视裁剪；弱边时保留该边，不强行裁切。
-- **手动框选**：同一套自动检测预置框，再拖四角微调；带水平/竖直辅助线和放大镜。
-- **净化扫描**：印章增强 + 整页纯白化 + 红头保护，一个滤镜完成。
-- **两种裁剪规格**：压缩裁剪（A4@300 封顶）或裁剪原图。
-- **逐图状态**：每张图独立撤销/重做，切图不丢结果。
-- **批量处理**：一次最多 20 张，先处理到列表，再统一输出。
-- **输入格式**：JPG / PNG / BMP / TIF / WEBP（MPO 按 JPEG 兼容处理）。
-- **本地优先**：无网络请求、无遥测、无账号系统。
+自动找边会识别纸张四角并做透视裁剪。检测到弱边时保留原边，不会对没有把握的边做强行裁切。
+
+手动框选沿用自动检测给出的预置框，拖四角微调。编辑时有水平、竖直辅助线和放大镜。
+
+「净化扫描」把印章增强、整页纯白化和红头保护放在同一个滤镜里。裁剪规格有两种，压缩裁剪按 A4@300 封顶，也可以保留原图尺寸。
+
+每张图单独记录状态，可以撤销、重做，切换图片不会丢结果。批量一次最多20张，图片先进入处理列表，等整个列表处理结束后再统一输出。
+
+支持 JPG、PNG、BMP、TIF、WEBP；MPO 按 JPEG 兼容处理。程序没有网络请求、遥测和账号系统。
 
 ## 当前状态
 
-- 应用版本：`0.1.0`
-- 核心滤镜：`seal_enhance 0.4.1`
-- 目标系统：Windows 7 SP1 x64 / Windows 10 / Windows 11
-- Python：3.8.10 x64（依赖版本已锁定，见 `requirements.txt`）
-- 回归基线：24 个测试用例全部通过
-- Win7 SP1 x64 真机已验证（2026-12-13）；详见 [已知边界](#已知边界)
+当前版本为 `0.1.0`，核心滤镜 `seal_enhance 0.4.1`。目标系统是 Windows 7 SP1 x64、Windows 10 和 Windows 11。源码使用 Python 3.8.10 x64，依赖版本已经锁定，见 `requirements.txt`。24个回归用例全部通过。2026-12-13 在 Win7 SP1 x64 真机完成验证，边界见[已知边界](#已知边界)。
 
 ## 快速开始（源码运行）
 
-前置条件：Windows + Python 3.8 x64。项目锁定的是 Win7 可用依赖，不建议升级 Python 或依赖版本。
+源码运行需要 Windows 和 Python 3.8 x64。依赖按 Win7 可用版本锁定，不建议升级 Python 或依赖版本。
 
 ```powershell
 git clone https://github.com/Kianax/Sealscan.git
@@ -42,7 +38,7 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-也可以双击 `启动 Sealscan.bat`。启动脚本会依次查找：
+不想配环境时，可以双击 `启动 Sealscan.bat`。启动脚本按以下顺序查找解释器：
 
 1. `SEALSCAN_PYTHONW` 环境变量；
 2. 项目旁的 `Python38e\pythonw.exe`；
@@ -51,12 +47,12 @@ python main.py
 
 ## 使用流程
 
-1. 把图片拖入窗口，或点左侧「＋」选择文件；
-2. 点「自动框选」，或点「手动框选」后拖四角；
-3. 点「净化扫描」；
-4. 点右上角「输出」保存单张，或在左侧「批量裁剪并增强」后点「输出已处理图片」。
+1. 把图片拖入窗口，或点左侧「＋」选择文件。
+2. 点「自动框选」，或点「手动框选」后拖四角。
+3. 点「净化扫描」。
+4. 点右上角「输出」保存单张。批量处理时，先在左侧点「批量裁剪并增强」，处理完再点「输出已处理图片」。
 
-批量结果默认写到程序目录下的 `Output` 文件夹；程序目录不可写时会回退到用户图片/文档目录。
+批量结果默认写到程序目录下的 `Output` 文件夹。程序目录不可写时，改用用户图片或文档目录。
 
 ## 目录结构
 
@@ -73,7 +69,7 @@ Sealscan/
 └─ requirements-build.txt      打包依赖（PyInstaller 6）
 ```
 
-详细模块说明见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+模块说明见 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
 ## 构建发布版
 
@@ -88,7 +84,7 @@ $env:SEALSCAN_PYINSTALLER6 = "C:\BuildTools\pyinstaller6"
 python tools\build_release.py
 ```
 
-输出：
+构建产物：
 
 ```text
 发布版\
@@ -97,7 +93,7 @@ python tools\build_release.py
 Sealscan_发布版_v0.1.0_YYYYMMDD_HHMM.zip
 ```
 
-`发布版` 根目录只应包含 `Sealscan.exe` 和 `_internal`；`使用说明.txt`、`LICENSE`、`NOTICE`、`THIRD_PARTY_LICENSES.md` 和 `licenses/` 放在 zip 外层。构建、签名和发布检查见 [docs/BUILDING.md](docs/BUILDING.md) 与 [docs/RELEASING.md](docs/RELEASING.md)；首次公开到 GitHub 前先完成 [docs/OPEN_SOURCE_CHECKLIST.md](docs/OPEN_SOURCE_CHECKLIST.md)。
+`发布版`根目录只放 `Sealscan.exe` 和 `_internal`。`使用说明.txt`、`LICENSE`、`NOTICE`、`THIRD_PARTY_LICENSES.md` 和 `licenses/` 放在 zip 外层。构建、签名和发布检查见 [docs/BUILDING.md](docs/BUILDING.md) 与 [docs/RELEASING.md](docs/RELEASING.md)；首次公开到 GitHub 前先完成 [docs/OPEN_SOURCE_CHECKLIST.md](docs/OPEN_SOURCE_CHECKLIST.md)。
 
 ## 测试
 
@@ -105,36 +101,35 @@ Sealscan_发布版_v0.1.0_YYYYMMDD_HHMM.zip
 python tests\run_all.py --timeout 300
 ```
 
-GUI 测试使用 `QT_QPA_PLATFORM=offscreen`，可以在无桌面 CI 中运行。真实样张的找边/印章验收见 [docs/TESTING.md](docs/TESTING.md)。
+GUI 测试使用 `QT_QPA_PLATFORM=offscreen`，可以在无桌面 CI 中运行。真实样张的找边和印章验收见 [docs/TESTING.md](docs/TESTING.md)。
 
 ## 已知边界
 
-- **Win7 真机已验证**：2026-12-13 在 Windows 7 SP1 x64 真机完成验证；后续发布仍需按 `docs/TESTING.md` 复测。
-- **Pillow 10.4.0 仍有已知 advisory**：为保留 Win7/Python 3.8 兼容性锁定该版本，通过格式白名单和本地文件边界降低风险；详见 `SECURITY.md`。
-- **内存**：净化扫描按页处理；单页 6.4MP 约需 1.2GB、12MP 约需 1.6GB，批量单次最多 20 页，不等于任意页数都不会 OOM。
-- **批量中途不能取消**：当前设计选择；任务运行中关闭窗口会等任务结束再退出。
-- 主题色、图标、快捷键和输出目录规则可继续调整；改动算法必须做逐像素对拍，不能只凭肉眼验收。
+Windows 7 SP1 x64 已于 2026-12-13 在真机验证。后续发布仍要按 `docs/TESTING.md` 复测。
+
+Pillow 10.4.0 还有一个未清除的 advisory。为了 Win7/Python 3.8 兼容性继续锁定这个版本，风险靠格式白名单和本地文件边界控制。剩余说明见 `SECURITY.md`。
+
+净化扫描按页处理。单页6.4MP约需1.2GB，12MP约需1.6GB。批量一次最多20页，但不承诺任意页数都不会 OOM。
+
+批量任务开始后不能取消，这是当前的设计选择。任务运行中关闭窗口，会等任务结束再退出。
+
+主题色、图标、快捷键和输出目录规则还可以调整。改算法必须做逐像素对拍，不能只靠肉眼或截图判断。
 
 ## 隐私
 
-Sealscan 不联网、不上传图片、不收集遥测。运行日志和输出文件只留在本机；详见 [docs/PRIVACY.md](docs/PRIVACY.md)。
+Sealscan 不联网、不上传图片，也不收集遥测。运行日志和输出文件只留在本机。文件去向和隐私说明见 [docs/PRIVACY.md](docs/PRIVACY.md)。
 
 ## 许可证
 
-本项目以 **GNU General Public License v3.0 only（GPL-3.0-only）** 发布，见 [LICENSE](LICENSE)。
+项目按 **GNU General Public License v3.0 only（GPL-3.0-only）** 发布，完整条款放在 [LICENSE](LICENSE) 文件中。
 
-> 重要：本项目使用 PyQt5 的 GPL 版本。如果要以非 GPL 方式分发，需要购买 PyQt 商业许可证，或替换 Qt 绑定。依赖许可证、Qt 分发义务和第三方声明见 [docs/LICENSING.md](docs/LICENSING.md) 与 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)。
+PyQt5 使用的是 GPL 版本。若要按非 GPL 方式分发，需要购买 PyQt 商业许可证，或者换掉 Qt 绑定。依赖许可证、Qt 分发义务和第三方声明见 [docs/LICENSING.md](docs/LICENSING.md) 与 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)。
 
 ## 参与贡献
 
-- 提交 Issue 前先看 [CONTRIBUTING.md](CONTRIBUTING.md) 和 Issue 模板；
-- 安全问题不要公开提 Issue，按 [SECURITY.md](SECURITY.md) 私密报告；
-- 参与本项目即表示同意按 GPL-3.0-only 授权你的贡献。
+提 Issue 前先看 [CONTRIBUTING.md](CONTRIBUTING.md) 和 Issue 模板。安全问题不要公开提，按 [SECURITY.md](SECURITY.md) 私密报告。参与本项目即表示同意按 GPL-3.0-only 授权你的贡献。
 
 ## 致谢
 
-Sealscan 使用 NumPy、OpenCV、Pillow、PyQt5/Qt、PyInstaller 等开源项目。完整清单和许可证原文见 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) 和 `licenses/`。
+Sealscan 使用 NumPy、OpenCV、Pillow、PyQt5/Qt、PyInstaller 等开源项目，完整清单和许可证原文见 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) 和 `licenses/`。
 
----
-
-**关键词**：document scanner, perspective crop, seal enhancement, image processing, PyQt5, Windows, offline.
